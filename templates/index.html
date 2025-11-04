@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPredict | AI-Powered Crop Yield Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.8));
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i data-feather="bar-chart-2" class="text-emerald-600 mr-2"></i>
+                    <span class="text-xl font-semibold text-emerald-600">AgriPredict</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#problem" class="text-gray-700 hover:text-emerald-600 transition">Problem</a>
+                    <a href="#solution" class="text-gray-700 hover:text-emerald-600 transition">Solution</a>
+                    <a href="#predictions" class="text-gray-700 hover:text-emerald-600 transition">Predictions</a>
+                    <a href="#demo" class="text-gray-700 hover:text-emerald-600 transition">Demo</a>
+                    <a href="#impact" class="text-gray-700 hover:text-emerald-600 transition">Impact</a>
+                </div>
+                <button class="md:hidden">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center bg-gray-900 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="http://static.photos/agriculture/1200x630/1" alt="Farmland" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 px-4 text-center max-w-4xl" data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">AI-Powered Crop Yield Prediction</h1>
+            <p class="text-xl md:text-2xl text-white mb-8">Smarter Farming with Data Science 🌾</p>
+            <a href="#demo" class="inline-flex items-center px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg shadow-lg transition transform hover:scale-105">
+                Explore Prototype
+                <i data-feather="arrow-right" class="ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section id="problem" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Challenges in Modern Agriculture</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Farmers face increasing uncertainty due to climate change and resource constraints</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-200 transition card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="cloud" class="text-emerald-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3 text-center">Weather Uncertainty</h3>
+                    <p class="text-gray-600 text-center">Erratic rainfall patterns and extreme weather events make planning difficult and increase crop failure risks.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-200 transition card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="layers" class="text-emerald-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3 text-center">Soil Variability</h3>
+                    <p class="text-gray-600 text-center">Nutrient imbalances and pH variations across fields lead to inconsistent crop performance.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-200 transition card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="droplet" class="text-emerald-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3 text-center">Resource Waste</h3>
+                    <p class="text-gray-600 text-center">Over-application of water and fertilizers increases costs while harming the environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="py-20 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Data-Driven Solution</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">From field sensors to actionable insights</p>
+            </div>
+            
+            <div class="relative">
+                <div class="hidden md:block absolute inset-0 flex items-center justify-center">
+                    <div class="h-1 bg-emerald-200 w-full"></div>
+                </div>
+                <div class="relative grid md:grid-cols-5 gap-8">
+                    <!-- Step 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100 transition card-hover" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto text-white">
+                            <span>1</span>
+                        </div>
+                        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-feather="hard-drive" class="text-emerald-600 w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 text-center">Data Collection</h3>
+                        <p class="text-sm text-gray-600 text-center">IoT sensors capture real-time soil, weather, and crop health data.</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100 transition card-hover" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto text-white">
+                            <span>2</span>
+                        </div>
+                        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-feather="cpu" class="text-emerald-600 w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 text-center">Data Fusion</h3>
+                        <p class="text-sm text-gray-600 text-center">Multiple data streams are cleaned and integrated for analysis.</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100 transition card-hover" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto text-white">
+                            <span>3</span>
+                        </div>
+                        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-feather="activity" class="text-emerald-600 w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 text-center">AI Prediction</h3>
+                        <p class="text-sm text-gray-600 text-center">Machine learning models predict yield based on historical and current data.</p>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100 transition card-hover" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto text-white">
+                            <span>4</span>
+                        </div>
+                        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-feather="trending-up" class="text-emerald-600 w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 text-center">Visualization</h3>
+                        <p class="text-sm text-gray-600 text-center">Interactive dashboards present insights in farmer-friendly formats.</p>
+                    </div>
+                    
+                    <!-- Step 5 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100 transition card-hover" data-aos="fade-up" data-aos-delay="500">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto text-white">
+                            <span>5</span>
+                        </div>
+                        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-feather="alert-circle" class="text-emerald-600 w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 text-center">Recommendations</h3>
+                        <p class="text-sm text-gray-600 text-center">Actionable suggestions for irrigation, fertilization, and harvest timing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Predictions Section -->
+    <section id="predictions" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Yield Predictions & Insights</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Real-time analytics for better decision making</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Big Number Card -->
+                <div class="bg-emerald-600 rounded-xl p-8 text-white shadow-lg" data-aos="fade-up">
+                    <div class="flex items-center mb-4">
+                        <i data-feather="bar-chart-2" class="w-8 h-8 mr-3"></i>
+                        <h3 class="text-xl font-semibold">Current Prediction</h3>
+                    </div>
+                    <div class="text-5xl font-bold mb-2">2.1</div>
+                    <div class="text-emerald-100">tons per hectare</div>
+                    <div class="mt-4 flex items-center">
+                        <i data-feather="arrow-up" class="w-5 h-5 text-emerald-200 mr-1"></i>
+                        <span class="text-emerald-200">12% higher than last season</span>
+                    </div>
+                </div>
+                
+                <!-- Chart 1 -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Soil Moisture Trend</h3>
+                    <div class="h-64">
+                        <canvas id="moistureChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Chart 2 -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Rainfall vs Yield</h3>
+                    <div class="h-64">
+                        <canvas id="rainfallChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recommendations Panel -->
+            <div class="mt-12 bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg" data-aos="fade-up">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i data-feather="alert-triangle" class="h-6 w-6 text-yellow-600"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-lg font-medium text-yellow-800">Action Required</h3>
+                        <div class="mt-2 text-yellow-700">
+                            <p>Moisture levels in Sector B are 15% below optimal. Recommend irrigating within 2 days to prevent yield loss.</p>
+                        </div>
+                        <div class="mt-4">
+                            <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-yellow-600 hover:bg-yellow-700 focus:outline-none">
+                                View Irrigation Plan
+                                <i data-feather="chevron-right" class="ml-2 w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Prototype Demo</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Test our prediction model with your own data</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Input Form -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200" data-aos="fade-up">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6">Enter Field Data</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="moisture" class="block text-sm font-medium text-gray-700 mb-1">Soil Moisture (%)</label>
+                            <input type="number" id="moisture" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="temp" class="block text-sm font-medium text-gray-700 mb-1">Temperature (°C)</label>
+                            <input type="number" id="temp" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="ph" class="block text-sm font-medium text-gray-700 mb-1">pH Level</label>
+                            <input type="number" id="ph" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="nitrogen" class="block text-sm font-medium text-gray-700 mb-1">Nitrogen (ppm)</label>
+                            <input type="number" id="nitrogen" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="phosphorus" class="block text-sm font-medium text-gray-700 mb-1">Phosphorus (ppm)</label>
+                            <input type="number" id="phosphorus" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="potassium" class="block text-sm font-medium text-gray-700 mb-1">Potassium (ppm)</label>
+                            <input type="number" id="potassium" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="rainfall" class="block text-sm font-medium text-gray-700 mb-1">Rainfall (mm)</label>
+                            <input type="number" id="rainfall" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="humidity" class="block text-sm font-medium text-gray-700 mb-1">Humidity (%)</label>
+                            <input type="number" id="humidity" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+                            Predict Yield
+                            <i data-feather="chevron-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-2 bg-white text-gray-500">Or</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button class="w-full flex items-center justify-center py-3 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+                                <i data-feather="upload" class="mr-2 w-4 h-4"></i>
+                                Upload CSV Dataset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Data Preview -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 h-full">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-6">Dataset Preview</h3>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Moisture</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Temp</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Yield</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-06-01</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">42%</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">24°C</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-emerald-600">2.3 t/ha</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-06-08</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">38%</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">26°C</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-emerald-600">2.1 t/ha</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-06-15</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">45%</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">22°C</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-emerald-600">2.4 t/ha</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-06-22</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">36%</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">28°C</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-yellow-600">1.9 t/ha</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-06-29</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">41%</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">25°C</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-emerald-600">2.2 t/ha</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-6 bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i data-feather="info" class="h-5 w-5 text-emerald-600"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-emerald-700">
+                                        CSV should contain columns: date, moisture, temperature, pH, N, P, K, rainfall, humidity
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Performance -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Model Performance Metrics</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Our prediction algorithm has been rigorously tested</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm transition card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="target" class="text-emerald-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3 text-center">R² Score</h3>
+                    <div class="text-4xl font-bold text-emerald-600 text-center mb-2">0.87</div>
+                    <p class="text-gray-600 text-center">Indicates strong correlation between predicted and actual yields</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm transition card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="activity" class="text-emerald-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3 text-center">RMSE</h3>
+                    <div class="text-4xl font-bold text-emerald-600 text-center mb-2">0.23</div>
+                    <p class="text-gray-600 text-center">Low root mean squared error shows high prediction accuracy</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm transition card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="check-circle" class="text-emerald-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3 text-center">Accuracy</h3>
+                    <div class="text-4xl font-bold text-emerald-600 text-center mb-2">91%</div>
+                    <p class="text-gray-600 text-center">Within ±10% of actual yield in validation tests</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="py-20 bg-emerald-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Sustainable Agricultural Impact</h2>
+                <p class="text-lg text-emerald-100 max-w-3xl mx-auto">How our solution benefits farmers and the environment</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 rounded-xl bg-white bg-opacity-10 backdrop-filter backdrop-blur-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                            <i data-feather="calendar" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Better Planning</h3>
+                    </div>
+                    <p class="text-emerald-100">Early yield predictions allow for optimized harvest scheduling, labor allocation, and market planning.</p>
+                </div>
+                
+                <div class="p-6 rounded-xl bg-white bg-opacity-10 backdrop-filter backdrop-blur-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                            <i data-feather="dollar-sign" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Resource Efficiency</h3>
+                    </div>
+                    <p class="text-emerald-100">Precision application of water and fertilizers reduces costs by 15-30% while maintaining yields.</p>
+                </div>
+                
+                <div class="p-6 rounded-xl bg-white bg-opacity-10 backdrop-filter backdrop-blur-sm" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                            <i data-feather="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Sustainability</h3>
+                    </div>
+                    <p class="text-emerald-100">Reduced runoff and optimized inputs contribute to long-term soil health and environmental protection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <i data-feather="bar-chart-2" class="text-emerald-400 mr-2"></i>
+                        <span class="text-xl font-semibold text-emerald-400">AgriPredict</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">AI-powered agricultural analytics for sustainable farming.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i data-feather="github" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase mb-4">Navigation</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#problem" class="text-gray-400 hover:text-white">Problem</a></li>
+                        <li><a href="#solution" class="text-gray-400 hover:text-white">Solution</a></li>
+                        <li><a href="#predictions" class="text-gray-400 hover:text-white">Predictions</a></li>
+                        <li><a href="#demo" class="text-gray-400 hover:text-white">Demo</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Documentation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">API Reference</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Case Studies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <p class="text-gray-400 text-sm text-center">© 2023 AgriPredict. Prototype project for Smart Agriculture.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Chart 1: Soil Moisture
+        const moistureCtx = document.getElementById('moistureChart').getContext('2d');
+        const moistureChart = new Chart(moistureCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                datasets: [{
+                    label: 'Soil Moisture %',
+                    data: [45, 42, 48, 40, 38, 35, 42],
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 30,
+                        max: 50
+                    }
+                }
+            }
+        });
+        
+        // Chart 2: Rainfall vs Yield
+        const rainfallCtx = document.getElementById('rainfallChart').getContext('2d');
+        const rainfallChart = new Chart(rainfallCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Rainfall vs Yield',
+                    data: [
+                        {x: 120, y: 1.8},
+                        {x: 150, y: 2.1},
+                        {x: 180, y: 2.3},
+                        {x: 90, y: 1.6},
+                        {x: 200, y: 2.2},
+                        {x: 140, y: 2.0},
+                        {x: 160, y: 2.4}
+                    ],
+                    backgroundColor: '#10B981',
+                    borderColor: '#059669',
+                    borderWidth: 1,
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Rainfall (mm)'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Yield (tons/ha)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const predictButton = document.querySelector("button.bg-emerald-600");
+  let resultBox = document.getElementById("prediction-result");
+  if (!resultBox) {
+    resultBox = document.createElement("div");
+    resultBox.id = "prediction-result";
+    resultBox.style.marginTop = "15px";
+    resultBox.style.fontSize = "1.1rem";
+    resultBox.style.fontWeight = "600";
+    resultBox.style.color = "#047857";
+    predictButton.parentNode.appendChild(resultBox);
+  }
+
+  predictButton.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData();
+    formData.append("moisture", document.getElementById("moisture").value);
+    formData.append("temp", document.getElementById("temp").value);
+    formData.append("ph", document.getElementById("ph").value);
+    formData.append("nitrogen", document.getElementById("nitrogen").value);
+    formData.append("phosphorus", document.getElementById("phosphorus").value);
+    formData.append("potassium", document.getElementById("potassium").value);
+    formData.append("rainfall", document.getElementById("rainfall").value);
+    formData.append("humidity", document.getElementById("humidity").value);
+
+    resultBox.textContent = "⏳ Predicting yield...";
+
+    try {
+      const res = await fetch("/predict", {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      if (data.prediction !== undefined) {
+        resultBox.textContent = `🌾 Predicted Yield: ${data.prediction} tons/ha`;
+        alert(`🌾 Predicted Yield: ${data.prediction} tons/ha`);
+      } else if (data.error) {
+        resultBox.textContent = "⚠️ Error: " + data.error;
+        alert("Error: " + data.error);
+      } else {
+        resultBox.textContent = "⚠️ Unexpected response from server!";
+        alert("Unexpected response from server!");
+      }
+    } catch (err) {
+      resultBox.textContent = "❌ Cannot connect to backend. Make sure Flask is running.";
+      alert("Failed to connect to Flask backend. Make sure app.py is running.");
+    }
+  });
+});
+
+
+</script>
+
+</body>
+</html>
